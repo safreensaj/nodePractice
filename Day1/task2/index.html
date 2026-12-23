@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Nodejs Practice</h1>
+    <button id="fetch">GetData</button>
+    <div id="result"></div>
+</body>
+<script>
+    const fetchbtn=document.getElementById("fetch");
+    const result=document.getElementById("result");
+    fetchbtn.addEventListener('click',async()=>{
+        const response=await fetch('http://localhost:3000/api/data')
+        const data=response.json();
+        result.textContent=data.message
+    })
+
+</script>
+</html>
